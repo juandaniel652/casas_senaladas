@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>Registro de Direcciones</title>
 
     <style>
@@ -13,75 +12,99 @@
 
       body {
         margin: 0;
-        background: #f5f7fa;
+        background: #f4f6f9;
         font-family:
-          Segoe UI,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
           Arial,
           sans-serif;
+        color: #2c3e50;
       }
 
       .contenedor {
-        max-width: 1300px;
-        margin: 30px auto;
-        padding: 25px;
-        background: white;
-        border-radius: 15px;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
       }
 
       h1 {
         text-align: center;
-        color: #333;
+        color: #1e293b;
+        margin-top: 0;
         margin-bottom: 25px;
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .tabla-responsive {
+        width: 100%;
+        overflow-x: auto;
       }
 
       table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
       }
 
       th {
-        background: #34495e;
-        color: white;
-        padding: 14px;
-        border: 1px solid #ddd;
-        text-align: center;
+        background: #1e293b;
+        color: #ffffff;
+        padding: 16px;
+        font-weight: 600;
+        text-align: left;
+        font-size: 0.95rem;
       }
 
       td {
-        padding: 12px;
-        border: 1px solid #ddd;
-        text-align: center;
+        padding: 14px 16px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        font-size: 0.95rem;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
       }
 
       tr:nth-child(even) {
-        background: #f8f9fb;
+        background: #f8fafc;
       }
 
       tr:hover {
-        background: #eef4ff;
+        background: #f1f5f9;
       }
 
       a {
-        color: #0066cc;
+        color: #2563eb;
         text-decoration: none;
+        font-weight: 500;
         word-break: break-word;
+        transition: color 0.2s ease;
       }
 
       a:hover {
+        color: #1d4ed8;
         text-decoration: underline;
       }
 
-      /* ===== CELULARES ===== */
-
+      /* Adaptación para pantallas pequeñas */
       @media (max-width: 768px) {
         .contenedor {
-          margin: 10px;
-          padding: 15px;
+          margin: 15px;
+          padding: 20px 15px;
         }
 
         h1 {
-          font-size: 1.5rem;
+          font-size: 1.4rem;
         }
 
         table,
@@ -97,27 +120,21 @@
         }
 
         tr {
-          background: white;
-          margin-bottom: 25px;
-          border-radius: 15px;
-          box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-          padding: 10px;
+          background: #ffffff;
+          margin-bottom: 16px;
+          border-radius: 12px;
+          border: 1px solid #e2e8f0;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+          padding: 8px 16px;
         }
 
         td {
           border: none;
-          border-bottom: 1px solid #eee;
-
+          border-bottom: 1px solid #f1f5f9;
           display: flex;
           flex-direction: column;
-
-          align-items: flex-start;
-
-          gap: 5px;
-
+          padding: 10px 0;
           text-align: left;
-
-          padding: 14px 10px;
         }
 
         td:last-child {
@@ -125,28 +142,13 @@
         }
 
         td::before {
-          font-weight: bold;
-          color: #34495e;
-        }
-
-        td:nth-child(1)::before {
-          content: "Fecha";
-        }
-
-        td:nth-child(2)::before {
-          content: "Territorio";
-        }
-
-        td:nth-child(3)::before {
-          content: "Dirección";
-        }
-
-        td:nth-child(4)::before {
-          content: "Manzana";
-        }
-
-        td:nth-child(5)::before {
-          content: "Comentarios";
+          content: attr(data-label);
+          font-weight: 700;
+          color: #64748b;
+          font-size: 0.8rem;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          margin-bottom: 4px;
         }
       }
     </style>
@@ -156,401 +158,304 @@
     <div class="contenedor">
       <h1>Registro de Direcciones</h1>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Fecha</th>
-            <th>Territorio</th>
-            <th>Dirección</th>
-            <th>Manzana</th>
-            <th>Comentarios</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td>04/06/2024</td>
-
-            <td>4</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Punta%20Alta%20619"
-                target="_blank"
-              >
-                Punta Alta 619
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td>Mujer</td>
-          </tr>
-
-          <tr>
-            <td>15/09/2022</td>
-
-            <td>7</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Homero%20y%20Oyarz%C3%BAn"
-                target="_blank"
-              >
-                Homero y Oyarzún
-              </a>
-            </td>
-
-            <td>C</td>
-
-            <td>Enfermo (Prob Ment)</td>
-          </tr>
-
-          <tr>
-            <td>19/11/2017</td>
-
-            <td>8</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Eibar%20296%20y%20298"
-                target="_blank"
-              >
-                Eibar 296 y 298
-              </a>
-            </td>
-
-            <td>C</td>
-
-            <td></td>
-          </tr>
-
-          <tr>
-            <td>19/04/2023</td>
-
-            <td>8</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Eibar%20356"
-                target="_blank"
-              >
-                Eibar 356
-              </a>
-            </td>
-
-            <td>D</td>
-
-            <td></td>
-          </tr>
-
-          <tr>
-            <td>31/05/2023</td>
-
-            <td>9</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Iparraguirre%202541"
-                target="_blank"
-              >
-                Iparraguirre 2541
-              </a>
-            </td>
-
-            <td>D</td>
-
-            <td>Mujer maltrata a las hermanas</td>
-          </tr>
-
-          <tr>
-            <td>19/04/2023</td>
-
-            <td>12</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Eibar%20479"
-                target="_blank"
-              >
-                Eibar 479
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td></td>
-          </tr>
-
-          <tr>
-            <td>08/11/2019</td>
-
-            <td>13</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Bayona%20343"
-                target="_blank"
-              >
-                Bayona 343
-              </a>
-            </td>
-
-            <td>D</td>
-
-            <td></td>
-          </tr>
-
-          <tr>
-            <td>05/07/2024</td>
-
-            <td>15</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Zuberoa%20561"
-                target="_blank"
-              >
-                Zuberoa 561
-              </a>
-            </td>
-
-            <td>A</td>
-
-            <td>Hombre. 60 años</td>
-          </tr>
-
-          <tr>
-            <td>01/09/2019</td>
-
-            <td>15</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Zumaya%20450"
-                target="_blank"
-              >
-                Zumaya 450
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td></td>
-          </tr>
-
-          <tr>
-            <td>19/04/2023</td>
-
-            <td>16</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Terrada%202931"
-                target="_blank"
-              >
-                Terrada 2931
-              </a>
-            </td>
-
-            <td>C</td>
-
-            <td></td>
-          </tr>
-
-          <tr>
-            <td>14/10/2024</td>
-
-            <td>21</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Arana%20Goiri%203256"
-                target="_blank"
-              >
-                Arana Goiri 3256
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td>Mujer católica, pidió no volver</td>
-          </tr>
-
-          <tr>
-            <td>16/03/2024</td>
-
-            <td>22</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Loyola%20633"
-                target="_blank"
-              >
-                Loyola 633
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td>Hombre. 60 años</td>
-          </tr>
-
-          <tr>
-            <td>10/09/2023</td>
-
-            <td>23</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Iparraguirre%203406%20y%20Elcano"
-                target="_blank"
-              >
-                Iparraguirre 3406 y Elcano
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td>Mujer</td>
-          </tr>
-
-          <tr>
-            <td>07/08/2023</td>
-
-            <td>24</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Euskadi%203417"
-                target="_blank"
-              >
-                Euskadi 3417
-              </a>
-            </td>
-
-            <td>C</td>
-
-            <td>Hombre. 60 años (Problemas Mentales)</td>
-          </tr>
-
-          <tr>
-            <td>20/06/2024</td>
-
-            <td>25</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Voltaire%203376"
-                target="_blank"
-              >
-                Voltaire 3376
-              </a>
-            </td>
-
-            <td>A</td>
-
-            <td>Hombre apóstata</td>
-          </tr>
-
-          <tr>
-            <td>19/04/2023</td>
-
-            <td>26</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Virgilio%203210"
-                target="_blank"
-              >
-                Virgilio 3210
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td>Amenazó con disparar</td>
-          </tr>
-
-          <tr>
-            <td>24/03/2024</td>
-
-            <td>31</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=H.%20Manzi%2C%20S.%20Rguez%20%28Taller%20mec%2C%20Micros%29"
-                target="_blank"
-              >
-                H. Manzi, S. Rguez (Taller mec, Micros)
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td>Hombre agresivo</td>
-          </tr>
-
-          <tr>
-            <td>14/01/2023</td>
-
-            <td>32</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=S.%20Rguez%201000%2C%20R.%20Carrillo%20%281%20Piso%29"
-                target="_blank"
-              >
-                S. Rguez 1000, R. Carrillo (1 Piso)
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td>Actitud apóstata (Miguel)</td>
-          </tr>
-
-          <tr>
-            <td>13/08/2026</td>
-
-            <td>36</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/place/Soldado+Petruccelli+1383,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires/@-34.7451774,-58.4691429,3a,15y,9.58h,81.04t/data=!3m7!1e1!3m5!1sFgTw1JGqgpg-ji1q4pSLXQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.9616694936406%26panoid%3DFgTw1JGqgpg-ji1q4pSLXQ%26yaw%3D9.580193358004196!7i16384!8i8192!4m15!1m8!3m7!1s0x95bcce0c7b73c60d:0x86558e8215b85fec!2sSoldado+Petruccelli+1383,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires!3b1!8m2!3d-34.7450601!4d-58.4692663!16s%2Fg%2F11s_vkj4zd!3m5!1s0x95bcce0c7b73c60d:0x86558e8215b85fec!8m2!3d-34.7450601!4d-58.4692663!16s%2Fg%2F11s_vkj4zd?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
-                target="_blank"
-              >
-                Petruchelli 1383 (Pasillo)
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td>
-              Hombre se molesta por visitas, pidió que no llamen a su casa
-            </td>
-          </tr>
-
-          <tr>
-            <td>23/01/2025</td>
-
-            <td>37</td>
-
-            <td>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=A.%20Magaldi%203140%20%E2%86%92%20%22port%C3%B3n%20rojo%22"
-                target="_blank"
-              >
-                A. Magaldi 3140 → "portón rojo"
-              </a>
-            </td>
-
-            <td>B</td>
-
-            <td>Hombre enojado</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Territorio</th>
+              <th>Dirección</th>
+              <th>Manzana</th>
+              <th>Comentarios</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Fecha">04/06/2024</td>
+              <td data-label="Territorio">4</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Punta%20Alta%20619"
+                  target="_blank"
+                  >Punta Alta 619</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios">Mujer</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">15/09/2022</td>
+              <td data-label="Territorio">7</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Homero%20y%20Oyarz%C3%BAn"
+                  target="_blank"
+                  >Homero y Oyarzún</a
+                >
+              </td>
+              <td data-label="Manzana">C</td>
+              <td data-label="Comentarios">Enfermo (Prob Ment)</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">19/11/2017</td>
+              <td data-label="Territorio">8</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Eibar%20296%20y%20298"
+                  target="_blank"
+                  >Eibar 296 y 298</a
+                >
+              </td>
+              <td data-label="Manzana">C</td>
+              <td data-label="Comentarios"></td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">19/04/2023</td>
+              <td data-label="Territorio">8</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Eibar%20356"
+                  target="_blank"
+                  >Eibar 356</a
+                >
+              </td>
+              <td data-label="Manzana">D</td>
+              <td data-label="Comentarios"></td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">31/05/2023</td>
+              <td data-label="Territorio">9</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Iparraguirre%202541"
+                  target="_blank"
+                  >Iparraguirre 2541</a
+                >
+              </td>
+              <td data-label="Manzana">D</td>
+              <td data-label="Comentarios">Mujer maltrata a las hermanas</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">19/04/2023</td>
+              <td data-label="Territorio">12</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Eibar%20479"
+                  target="_blank"
+                  >Eibar 479</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios"></td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">08/11/2019</td>
+              <td data-label="Territorio">13</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Bayona%20343"
+                  target="_blank"
+                  >Bayona 343</a
+                >
+              </td>
+              <td data-label="Manzana">D</td>
+              <td data-label="Comentarios"></td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">05/07/2024</td>
+              <td data-label="Territorio">15</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Zuberoa%20561"
+                  target="_blank"
+                  >Zuberoa 561</a
+                >
+              </td>
+              <td data-label="Manzana">A</td>
+              <td data-label="Comentarios">Hombre. 60 años</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">01/09/2019</td>
+              <td data-label="Territorio">15</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Zumaya%20450"
+                  target="_blank"
+                  >Zumaya 450</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios"></td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">19/04/2023</td>
+              <td data-label="Territorio">16</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Terrada%202931"
+                  target="_blank"
+                  >Terrada 2931</a
+                >
+              </td>
+              <td data-label="Manzana">C</td>
+              <td data-label="Comentarios"></td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">14/10/2024</td>
+              <td data-label="Territorio">21</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Arana%20Goiri%203256"
+                  target="_blank"
+                  >Arana Goiri 3256</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios">Mujer católica, pidió no volver</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">16/03/2024</td>
+              <td data-label="Territorio">22</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Loyola%20633"
+                  target="_blank"
+                  >Loyola 633</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios">Hombre. 60 años</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">10/09/2023</td>
+              <td data-label="Territorio">23</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Iparraguirre%203406%20y%20Elcano"
+                  target="_blank"
+                  >Iparraguirre 3406 y Elcano</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios">Mujer</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">07/08/2023</td>
+              <td data-label="Territorio">24</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Euskadi%203417"
+                  target="_blank"
+                  >Euskadi 3417</a
+                >
+              </td>
+              <td data-label="Manzana">C</td>
+              <td data-label="Comentarios">
+                Hombre. 60 años (Problemas Mentales)
+              </td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">20/06/2024</td>
+              <td data-label="Territorio">25</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Voltaire%203376"
+                  target="_blank"
+                  >Voltaire 3376</a
+                >
+              </td>
+              <td data-label="Manzana">A</td>
+              <td data-label="Comentarios">Hombre apóstata</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">19/04/2023</td>
+              <td data-label="Territorio">26</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Virgilio%203210"
+                  target="_blank"
+                  >Virgilio 3210</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios">Amenazó con disparar</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">24/03/2024</td>
+              <td data-label="Territorio">31</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/place/Homero+Manzi+%26+Soldado+Rodr%C3%ADguez,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires/@-34.7402428,-58.4701343,3a,75y,28.97h,77.98t/data=!3m7!1e1!3m5!1sRxEUKpky98u7WKxRE1hsBQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D12.018732307548575%26panoid%3DRxEUKpky98u7WKxRE1hsBQ%26yaw%3D28.96754527559027!7i16384!8i8192!4m15!1m8!3m7!1s0x95bcce7374aee733:0x138915eefe3e2cd9!2sHomero+Manzi+%26+Soldado+Rodr%C3%ADguez,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires!3b1!8m2!3d-34.7403047!4d-58.4700859!16s%2Fg%2F11h9vl_zg2!3m5!1s0x95bcce7374aee733:0x138915eefe3e2cd9!8m2!3d-34.7403047!4d-58.4700859!16s%2Fg%2F11h9vl_zg2?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  >H. Manzi, S. Rguez (Taller mec, Micros)</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios">Hombre agresivo</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">14/01/2023</td>
+              <td data-label="Territorio">32</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/@-34.7400441,-58.469592,3a,75y,146.06h,86.15t/data=!3m7!1e1!3m5!1sU6SYj0ync9Uc4z740Qmx2Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D3.845741764342023%26panoid%3DU6SYj0ync9Uc4z740Qmx2Q%26yaw%3D146.0574554807976!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  >S. Rguez 1000, R. Carrillo (1 Piso)</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios">Actitud apóstata (Miguel)</td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">13/08/2026</td>
+              <td data-label="Territorio">36</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/place/Soldado+Petruccelli+1383,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires/@-34.7451774,-58.4691429,3a,15y,9.58h,81.04t/data=!3m7!1e1!3m5!1sFgTw1JGqgpg-ji1q4pSLXQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.9616694936406%26panoid%3DFgTw1JGqgpg-ji1q4pSLXQ%26yaw%3D9.580193358004196!7i16384!8i8192!4m15!1m8!3m7!1s0x95bcce0c7b73c60d:0x86558e8215b85fec!2sSoldado+Petruccelli+1383,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires!3b1!8m2!3d-34.7450601!4d-58.4692663!16s%2Fg%2F11s_vkj4zd!3m5!1s0x95bcce0c7b73c60d:0x86558e8215b85fec!8m2!3d-34.7450601!4d-58.4692663!16s%2Fg%2F11s_vkj4zd?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  >Petruchelli 1383 (Pasillo)</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios">
+                Hombre se molesta por visitas, pidió que no llamen a su casa
+              </td>
+            </tr>
+
+            <tr>
+              <td data-label="Fecha">23/01/2025</td>
+              <td data-label="Territorio">37</td>
+              <td data-label="Dirección">
+                <a
+                  href="https://www.google.com/maps/@-34.7409568,-58.4705182,3a,75y,147.82h,90t/data=!3m7!1e1!3m5!1sJPZRpC80HA_9PLecnYfSJQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DJPZRpC80HA_9PLecnYfSJQ%26yaw%3D147.82448!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  >A. Magaldi 3140 → "portón rojo"</a
+                >
+              </td>
+              <td data-label="Manzana">B</td>
+              <td data-label="Comentarios">Hombre enojado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </body>
 </html>
