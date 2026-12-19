@@ -3,9 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
     <title>Casas Señaladas por Zona</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
+      :root {
+        --bg-page: #f7f8fa;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f9fafb;
+        --ink-primary: #0f172a;
+        --ink-secondary: #334155;
+        --ink-muted: #64748b;
+        --border-strong: #cbd5e1;
+        --border-soft: #e2e8f0;
+        --accent: #0f172a;
+        --accent-link: #1d4ed8;
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      }
+
       *,
       *::before,
       *::after {
@@ -14,114 +37,153 @@
 
       body {
         margin: 0;
-        background: #f4f6f9;
-        font-family:
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          Arial,
-          sans-serif;
-        color: #2c3e50;
+        background: var(--bg-page);
+        font-family: var(--font-body);
+        color: var(--ink-secondary);
+        -webkit-font-smoothing: antialiased;
       }
 
       .contenedor {
         max-width: 1240px;
-        margin: 32px auto;
-        padding: 28px;
-        background: #ffffff;
-        border-radius: 16px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        margin: 40px auto;
+        padding: 36px 40px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
       }
 
       .header {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
+        align-items: flex-end;
         justify-content: space-between;
-        gap: 16px;
+        gap: 20px;
+        padding-bottom: 24px;
         margin-bottom: 24px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .titulo-bloque {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .eyebrow {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--ink-muted);
       }
 
       h1 {
         margin: 0;
-        color: #1e293b;
-        font-size: 1.75rem;
+        font-family: var(--font-display);
+        color: var(--ink-primary);
+        font-size: 2rem;
         font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
       }
 
       .controles {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
       }
 
       .zonas-grupo {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 8px;
+        padding: 4px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
       }
 
       .btn-zona {
-        border: 1px solid #cbd5e1;
-        background: #f8fafc;
-        color: #1e293b;
-        padding: 8px 14px;
-        border-radius: 8px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-family: var(--font-body);
+        font-size: 0.85rem;
         font-weight: 600;
+        letter-spacing: 0.02em;
+        padding: 8px 16px;
+        border-radius: 5px;
         cursor: pointer;
         transition: all 0.15s ease;
       }
 
       .btn-zona:hover {
-        background: #e2e8f0;
+        background: #eef2f6;
+        color: var(--ink-primary);
+        border-color: var(--border-soft);
       }
 
       .btn-zona.activa {
-        background: #1e293b;
+        background: var(--accent);
         color: #ffffff;
-        border-color: #1e293b;
+        border-color: var(--accent);
       }
 
       .check-activas {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        font-size: 0.9rem;
-        color: #475569;
+        gap: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
         user-select: none;
-        padding: 6px 10px;
+        padding: 10px 14px;
         border-radius: 8px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        cursor: pointer;
+      }
+
+      .check-activas input {
+        accent-color: var(--accent);
+        width: 15px;
+        height: 15px;
+        margin: 0;
+        cursor: pointer;
       }
 
       .resumen {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
         gap: 12px;
-        margin-bottom: 22px;
-        font-size: 0.9rem;
-        color: #475569;
+        margin-bottom: 28px;
       }
 
       .pill {
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
-        border-radius: 999px;
-        padding: 6px 14px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-strong);
+        border-top: 2px solid var(--accent);
+        border-radius: 6px;
+        padding: 10px 16px;
+        font-size: 0.85rem;
         font-weight: 600;
-        color: #1e293b;
+        color: var(--ink-primary);
+        letter-spacing: 0.01em;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
       }
 
       .estado-msg {
-        padding: 28px;
+        padding: 36px 24px;
         text-align: center;
-        border: 1px dashed #cbd5e1;
-        border-radius: 12px;
-        color: #64748b;
-        background: #f8fafc;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        color: var(--ink-muted);
+        background: var(--bg-subtle);
+        font-size: 0.92rem;
       }
 
       .estado-msg.error {
@@ -132,62 +194,80 @@
 
       .grid-territorios {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-        gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 20px;
       }
 
       .tarjeta-territorio {
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        background: #ffffff;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        background: var(--bg-surface);
         overflow: hidden;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
         display: flex;
         flex-direction: column;
       }
 
       .tarjeta-header {
-        background: #1e293b;
-        color: #ffffff;
-        padding: 12px 16px;
+        background: var(--bg-subtle);
+        color: var(--ink-primary);
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border-strong);
+        border-top: 3px solid var(--accent);
         display: flex;
         align-items: center;
         justify-content: space-between;
+      }
+
+      .tarjeta-header span:first-child {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
         font-weight: 700;
+        letter-spacing: -0.01em;
       }
 
       .badge-count {
-        background: rgba(255, 255, 255, 0.16);
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        color: var(--ink-secondary);
         padding: 3px 10px;
-        border-radius: 999px;
-        font-size: 0.8rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
       }
 
       .tarjeta-body {
-        padding: 14px 16px;
+        padding: 16px 18px;
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 16px;
       }
 
       .manzana-bloque {
-        border-left: 3px solid #cbd5e1;
-        padding-left: 12px;
+        border: 1px solid var(--border-soft);
+        border-left: 3px solid var(--ink-primary);
+        border-radius: 4px;
+        padding: 10px 12px 12px;
+        background: #fcfcfd;
       }
 
       .manzana-titulo {
-        font-size: 0.82rem;
+        font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #64748b;
-        margin-bottom: 8px;
+        letter-spacing: 0.1em;
+        color: var(--ink-muted);
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border-soft);
       }
 
       .casa-item {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-soft);
+        border-radius: 5px;
         padding: 10px 12px;
         margin-bottom: 8px;
       }
@@ -200,42 +280,50 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        gap: 8px;
+        gap: 10px;
       }
 
       .casa-top a {
-        color: #2563eb;
+        color: var(--accent-link);
         text-decoration: none;
         font-weight: 600;
+        font-size: 0.92rem;
         word-break: break-word;
       }
 
       .casa-top a:hover {
-        color: #1d4ed8;
+        color: #1e3a8a;
         text-decoration: underline;
       }
 
       .casa-fecha {
-        font-size: 0.78rem;
-        color: #64748b;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--ink-muted);
         white-space: nowrap;
+        border: 1px solid var(--border-soft);
+        background: var(--bg-subtle);
+        padding: 2px 6px;
+        border-radius: 4px;
       }
 
       .casa-comentario {
-        margin: 6px 0 0;
-        font-size: 0.88rem;
-        color: #334155;
-        line-height: 1.4;
+        margin: 8px 0 0;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border-soft);
+        font-size: 0.85rem;
+        color: var(--ink-secondary);
+        line-height: 1.5;
       }
 
       @media (max-width: 768px) {
         .contenedor {
-          margin: 14px;
-          padding: 18px 14px;
+          margin: 12px;
+          padding: 20px 16px;
         }
 
         h1 {
-          font-size: 1.35rem;
+          font-size: 1.55rem;
         }
 
         .grid-territorios {
@@ -248,7 +336,10 @@
   <body>
     <div class="contenedor">
       <div class="header">
-        <h1>Casas Señaladas por Zona</h1>
+        <div class="titulo-bloque">
+          <span class="eyebrow">Registro Territorial</span>
+          <h1>Casas Señaladas por Zona</h1>
+        </div>
 
         <div class="controles">
           <div class="zonas-grupo" id="zonasGrupo" aria-label="Selector de zona"></div>
@@ -265,10 +356,7 @@
     </div>
 
     <script>
-      // Cambiá esta URL por la de tu servicio en Render
       const API_BASE_URL = "https://backend-territorios.onrender.com/api/v1";
-
-      // Ajustá las zonas disponibles según tu base
       const ZONAS_DISPONIBLES = [1, 2, 3];
 
       let zonaActual = ZONAS_DISPONIBLES[0];
@@ -317,10 +405,10 @@
 
       function renderResumen(data) {
         resumenEl.innerHTML = `
-          <span class="pill">Zona ${escapeHtml(data.zona)}</span>
-          <span class="pill">Territorios: ${escapeHtml(data.total_territorios)}</span>
-          <span class="pill">Manzanas: ${escapeHtml(data.total_manzanas)}</span>
-          <span class="pill">Casas: ${escapeHtml(data.total_casas)}</span>
+          <span class="pill"><span>Zona</span><span>${escapeHtml(data.zona)}</span></span>
+          <span class="pill"><span>Territorios</span><span>${escapeHtml(data.total_territorios)}</span></span>
+          <span class="pill"><span>Manzanas</span><span>${escapeHtml(data.total_manzanas)}</span></span>
+          <span class="pill"><span>Casas</span><span>${escapeHtml(data.total_casas)}</span></span>
         `;
       }
 
@@ -422,7 +510,6 @@
         cargarZona(zonaActual);
       });
 
-      // Carga inicial
       cargarZona(zonaActual);
     </script>
   </body>
