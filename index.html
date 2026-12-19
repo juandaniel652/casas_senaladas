@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Registro de Direcciones</title>
+    <title>Casas Señaladas por Zona</title>
 
     <style>
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
@@ -24,131 +26,220 @@
       }
 
       .contenedor {
-        max-width: 1200px;
-        margin: 40px auto;
-        padding: 30px;
+        max-width: 1240px;
+        margin: 32px auto;
+        padding: 28px;
         background: #ffffff;
         border-radius: 16px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
       }
 
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
       h1 {
-        text-align: center;
+        margin: 0;
         color: #1e293b;
-        margin-top: 0;
-        margin-bottom: 25px;
-        font-size: 1.8rem;
+        font-size: 1.75rem;
         font-weight: 700;
       }
 
-      .tabla-responsive {
-        width: 100%;
-        overflow-x: auto;
+      .controles {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
       }
 
-      table {
-        width: 100%;
-        border-collapse: separate;
-        border-spacing: 0;
+      .zonas-grupo {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .btn-zona {
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #1e293b;
+        padding: 8px 14px;
         border-radius: 8px;
-        overflow: hidden;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .btn-zona:hover {
+        background: #e2e8f0;
+      }
+
+      .btn-zona.activa {
+        background: #1e293b;
+        color: #ffffff;
+        border-color: #1e293b;
+      }
+
+      .check-activas {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.9rem;
+        color: #475569;
+        user-select: none;
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: #f8fafc;
         border: 1px solid #e2e8f0;
       }
 
-      th {
-        background: #1e293b;
-        color: #ffffff;
-        padding: 16px;
+      .resumen {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 22px;
+        font-size: 0.9rem;
+        color: #475569;
+      }
+
+      .pill {
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        padding: 6px 14px;
         font-weight: 600;
-        text-align: center; /* Cambiado a centrado */
-        font-size: 0.95rem;
+        color: #1e293b;
       }
 
-      td {
-        padding: 14px 16px;
-        border-bottom: 1px solid #e2e8f0;
-        text-align: center; /* Cambiado a centrado */
-        font-size: 0.95rem;
-      }
-
-      tr:last-child td {
-        border-bottom: none;
-      }
-
-      tr:nth-child(even) {
+      .estado-msg {
+        padding: 28px;
+        text-align: center;
+        border: 1px dashed #cbd5e1;
+        border-radius: 12px;
+        color: #64748b;
         background: #f8fafc;
       }
 
-      tr:hover {
-        background: #f1f5f9;
+      .estado-msg.error {
+        border-color: #fca5a5;
+        background: #fef2f2;
+        color: #991b1b;
       }
 
-      a {
+      .grid-territorios {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 18px;
+      }
+
+      .tarjeta-territorio {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #ffffff;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tarjeta-header {
+        background: #1e293b;
+        color: #ffffff;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 700;
+      }
+
+      .badge-count {
+        background: rgba(255, 255, 255, 0.16);
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+      }
+
+      .tarjeta-body {
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .manzana-bloque {
+        border-left: 3px solid #cbd5e1;
+        padding-left: 12px;
+      }
+
+      .manzana-titulo {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748b;
+        margin-bottom: 8px;
+      }
+
+      .casa-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+      }
+
+      .casa-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .casa-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .casa-top a {
         color: #2563eb;
         text-decoration: none;
-        font-weight: 500;
+        font-weight: 600;
         word-break: break-word;
-        transition: color 0.2s ease;
       }
 
-      a:hover {
+      .casa-top a:hover {
         color: #1d4ed8;
         text-decoration: underline;
       }
 
-      /* Adaptación para pantallas pequeñas */
+      .casa-fecha {
+        font-size: 0.78rem;
+        color: #64748b;
+        white-space: nowrap;
+      }
+
+      .casa-comentario {
+        margin: 6px 0 0;
+        font-size: 0.88rem;
+        color: #334155;
+        line-height: 1.4;
+      }
+
       @media (max-width: 768px) {
         .contenedor {
-          margin: 15px;
-          padding: 20px 15px;
+          margin: 14px;
+          padding: 18px 14px;
         }
 
         h1 {
-          font-size: 1.4rem;
+          font-size: 1.35rem;
         }
 
-        table,
-        thead,
-        tbody,
-        tr,
-        td {
-          display: block;
-        }
-
-        thead {
-          display: none;
-        }
-
-        tr {
-          background: #ffffff;
-          margin-bottom: 16px;
-          border-radius: 12px;
-          border: 1px solid #e2e8f0;
-          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-          padding: 8px 16px;
-        }
-
-        td {
-          border: none;
-          border-bottom: 1px solid #f1f5f9;
-          display: flex;
-          flex-direction: column;
-          padding: 10px 0;
-          text-align: center;
-        }
-
-        td:last-child {
-          border-bottom: none;
-        }
-
-        td::before {
-          content: attr(data-label);
-          font-weight: 700;
-          color: #64748b;
-          font-size: 0.8rem;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-          margin-bottom: 4px;
+        .grid-territorios {
+          grid-template-columns: 1fr;
         }
       }
     </style>
@@ -156,398 +247,183 @@
 
   <body>
     <div class="contenedor">
-      <h1>Registro de Direcciones</h1>
+      <div class="header">
+        <h1>Casas Señaladas por Zona</h1>
 
-      <div class="tabla-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>Fecha</th>
-              <th>Territorio</th>
-              <th>Dirección</th>
-              <th>Manzana</th>
-              <th>Comentarios</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Fecha">04/06/2024</td>
-              <td data-label="Territorio">4</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Punta%20Alta%20619"
-                  target="_blank"
-                  >Punta Alta 619</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">Mujer</td>
-            </tr>
+        <div class="controles">
+          <div class="zonas-grupo" id="zonasGrupo" aria-label="Selector de zona"></div>
 
-            <tr>
-              <td data-label="Fecha">15/09/2022</td>
-              <td data-label="Territorio">7</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Homero%20y%20Oyarz%C3%BAn"
-                  target="_blank"
-                  >Homero y Oyarzún</a
-                >
-              </td>
-              <td data-label="Manzana">C</td>
-              <td data-label="Comentarios">Enfermo (Prob Ment)</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">19/11/2017</td>
-              <td data-label="Territorio">8</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Eibar%20296%20y%20298"
-                  target="_blank"
-                  >Eibar 296 y 298</a
-                >
-              </td>
-              <td data-label="Manzana">C</td>
-              <td data-label="Comentarios"></td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">19/04/2023</td>
-              <td data-label="Territorio">8</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Eibar%20356"
-                  target="_blank"
-                  >Eibar 356</a
-                >
-              </td>
-              <td data-label="Manzana">D</td>
-              <td data-label="Comentarios"></td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">31/05/2023</td>
-              <td data-label="Territorio">9</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Iparraguirre%202541"
-                  target="_blank"
-                  >Iparraguirre 2541</a
-                >
-              </td>
-              <td data-label="Manzana">D</td>
-              <td data-label="Comentarios">Mujer maltrata a las hermanas</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">19/04/2023</td>
-              <td data-label="Territorio">12</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Eibar%20479"
-                  target="_blank"
-                  >Eibar 479</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios"></td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">08/11/2019</td>
-              <td data-label="Territorio">13</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Bayona%20343"
-                  target="_blank"
-                  >Bayona 343</a
-                >
-              </td>
-              <td data-label="Manzana">D</td>
-              <td data-label="Comentarios"></td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">12/12/2026</td>
-              <td data-label="Territorio">13</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/place/Zuberoa+346,+B1827GPD+Ingeniero+Budge,+Provincia+de+Buenos+Aires/@-34.7395359,-58.4604912,11a,75y,73.25h,93.26t/data=!3m7!1e1!3m5!1s7IpDROibBhgoSPVgWCoaPg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3.264120166345819%26panoid%3D7IpDROibBhgoSPVgWCoaPg%26yaw%3D73.24936227228852!7i16384!8i8192!4m15!1m8!3m7!1s0x95bccddfd5f1ec85:0x4548ea6976a184c7!2sZuberoa+346,+B1827GPD+Ingeniero+Budge,+Provincia+de+Buenos+Aires!3b1!8m2!3d-34.7396339!4d-58.4604396!16s%2Fg%2F11h75rcm_9!3m5!1s0x95bccddfd5f1ec85:0x4548ea6976a184c7!8m2!3d-34.7396339!4d-58.4604396!16s%2Fg%2F11h75rcm_9?entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank"
-                  >Zuberoa 346</a
-                >
-              </td>
-              <td data-label="Manzana">D</td>
-              <td data-label="Comentarios">Mujer. Pidió que no la visiten</td>
-            </tr>
-
-
-            <tr>
-              <td data-label="Fecha">05/07/2024</td>
-              <td data-label="Territorio">15</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Zuberoa%20561"
-                  target="_blank"
-                  >Zuberoa 561</a
-                >
-              </td>
-              <td data-label="Manzana">A</td>
-              <td data-label="Comentarios">Hombre. 60 años</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">01/09/2019</td>
-              <td data-label="Territorio">15</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Zumaya%20450"
-                  target="_blank"
-                  >Zumaya 450</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios"></td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">19/04/2023</td>
-              <td data-label="Territorio">16</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Terrada%202931"
-                  target="_blank"
-                  >Terrada 2931</a
-                >
-              </td>
-              <td data-label="Manzana">C</td>
-              <td data-label="Comentarios"></td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">17/12/2026</td>
-              <td data-label="Territorio">21</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Arana%20Goiri%203256"
-                  target="_blank"
-                  >Aguirre 552</a
-                >
-              </td>
-              <td data-label="Manzana">A</td>
-              <td data-label="Comentarios">Mujer Macumbera, pidió no llamar más</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">14/10/2024</td>
-              <td data-label="Territorio">21</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Arana%20Goiri%203256"
-                  target="_blank"
-                  >Arana Goiri 3256</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">Mujer católica, pidió no volver</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">16/03/2024</td>
-              <td data-label="Territorio">22</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Loyola%20633"
-                  target="_blank"
-                  >Loyola 633</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">Hombre. 60 años</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">12/03/2026</td>
-              <td data-label="Territorio">22</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/@-34.7373163,-58.4669095,10a,75y,141.86h,75.34t/data=!3m7!1e1!3m5!1sJA8yPfjEp5m1Cl_I6DEu1g!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D14.661905007979314%26panoid%3DJA8yPfjEp5m1Cl_I6DEu1g%26yaw%3D141.8583064650275!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank"
-                  >Aguirre 620</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">
-                Hombre de prominente barba: Pidió no llamar más
-              </td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">10/09/2023</td>
-              <td data-label="Territorio">23</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Iparraguirre%203406%20y%20Elcano"
-                  target="_blank"
-                  >Iparraguirre 3406 y Elcano</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">Mujer</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">07/08/2023</td>
-              <td data-label="Territorio">24</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Euskadi%203417"
-                  target="_blank"
-                  >Euskadi 3417</a
-                >
-              </td>
-              <td data-label="Manzana">C</td>
-              <td data-label="Comentarios">
-                Hombre. 60 años (Problemas Mentales)
-              </td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">20/06/2024</td>
-              <td data-label="Territorio">25</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Voltaire%203376"
-                  target="_blank"
-                  >Voltaire 3376</a
-                >
-              </td>
-              <td data-label="Manzana">A</td>
-              <td data-label="Comentarios">Hombre apóstata</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">19/04/2023</td>
-              <td data-label="Territorio">26</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Virgilio%203210"
-                  target="_blank"
-                  >Virgilio 3210</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">Amenazó con disparar</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">24/03/2024</td>
-              <td data-label="Territorio">31</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/place/Homero+Manzi+%26+Soldado+Rodr%C3%ADguez,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires/@-34.7402428,-58.4701343,3a,75y,28.97h,77.98t/data=!3m7!1e1!3m5!1sRxEUKpky98u7WKxRE1hsBQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D12.018732307548575%26panoid%3DRxEUKpky98u7WKxRE1hsBQ%26yaw%3D28.96754527559027!7i16384!8i8192!4m15!1m8!3m7!1s0x95bcce7374aee733:0x138915eefe3e2cd9!2sHomero+Manzi+%26+Soldado+Rodr%C3%ADguez,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires!3b1!8m2!3d-34.7403047!4d-58.4700859!16s%2Fg%2F11h9vl_zg2!3m5!1s0x95bcce7374aee733:0x138915eefe3e2cd9!8m2!3d-34.7403047!4d-58.4700859!16s%2Fg%2F11h9vl_zg2?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank"
-                  >H. Manzi, S. Rguez (Taller mec, Micros)</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">Hombre agresivo</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">14/01/2023</td>
-              <td data-label="Territorio">32</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/@-34.7400441,-58.469592,3a,75y,146.06h,86.15t/data=!3m7!1e1!3m5!1sU6SYj0ync9Uc4z740Qmx2Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D3.845741764342023%26panoid%3DU6SYj0ync9Uc4z740Qmx2Q%26yaw%3D146.0574554807976!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank"
-                  >S. Rguez 1000, R. Carrillo (1 Piso)</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">Actitud apóstata (Miguel)</td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">03/12/2026</td>
-              <td data-label="Territorio">35</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/place/Manuela+Pedraza+%26+Gral.+Juan+Facundo+Quiroga,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires/@-34.7463979,-58.4696099,10a,15.7y,340.1h,90.11t/data=!3m7!1e1!3m5!1svXfP6A7TCLhfJvmUOVAPyw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-0.109365131974684%26panoid%3DvXfP6A7TCLhfJvmUOVAPyw%26yaw%3D340.10244131647005!7i16384!8i8192!4m15!1m8!3m7!1s0x95bcce0bf5f1acf5:0x3b671eccd8d3102b!2sManuela+Pedraza+%26+Gral.+Juan+Facundo+Quiroga,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires!3b1!8m2!3d-34.7459321!4d-58.4687751!16s%2Fg%2F11gdmd_703!3m5!1s0x95bcce0bf5f1acf5:0x3b671eccd8d3102b!8m2!3d-34.7459321!4d-58.4687751!16s%2Fg%2F11gdmd_703?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank"
-                  >E. de Grigera 1475 (Visión Google maps desde esquina)</a
-                >
-              </td>
-              <td data-label="Manzana">A</td>
-              <td data-label="Comentarios">
-                Hombre se molesta con las visitas
-              </td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">13/08/2026</td>
-              <td data-label="Territorio">36</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/place/Soldado+Petruccelli+1383,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires/@-34.7451774,-58.4691429,3a,15y,9.58h,81.04t/data=!3m7!1e1!3m5!1sFgTw1JGqgpg-ji1q4pSLXQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.9616694936406%26panoid%3DFgTw1JGqgpg-ji1q4pSLXQ%26yaw%3D9.580193358004196!7i16384!8i8192!4m15!1m8!3m7!1s0x95bcce0c7b73c60d:0x86558e8215b85fec!2sSoldado+Petruccelli+1383,+B1832+Ingeniero+Budge,+Provincia+de+Buenos+Aires!3b1!8m2!3d-34.7450601!4d-58.4692663!16s%2Fg%2F11s_vkj4zd!3m5!1s0x95bcce0c7b73c60d:0x86558e8215b85fec!8m2!3d-34.7450601!4d-58.4692663!16s%2Fg%2F11s_vkj4zd?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank"
-                  >Petruchelli 1383 (Pasillo)</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">
-                <p style="margin-top: 0; margin-bottom: 1em">
-                  Hombre se molesta por visitas, pidió que no llamen a su casa
-                  (Amenazó con disparar).
-                </p>
-
-                <p
-                  style="
-                    margin: 0;
-                    border-top: 1px dashed #000;
-                    padding-top: 6px;
-                    width: 100%;
-                  "
-                >
-                  *Detalle: En la misma casa, hay una señora que escucha bien,
-                  igual no exponerse (Prov. 22:3).
-                </p>
-              </td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">13/10/2026</td>
-              <td data-label="Territorio">37</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/@-34.7413477,-58.4702307,10a,75y,249.31h,82.92t/data=!3m7!1e1!3m5!1su6T1T8siFSvA7fJMpm1IlQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D7.0761437992329945%26panoid%3Du6T1T8siFSvA7fJMpm1IlQ%26yaw%3D249.30972109274643!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank"
-                  >Magaldi 3222 - Casa con chatarra
-                </a>
-              </td>
-              <td data-label="Manzana">A</td>
-              <td data-label="Comentarios">
-                Practican Macumba, pidieron no visitar
-              </td>
-            </tr>
-
-            <tr>
-              <td data-label="Fecha">23/01/2025</td>
-              <td data-label="Territorio">37</td>
-              <td data-label="Dirección">
-                <a
-                  href="https://www.google.com/maps/@-34.7409568,-58.4705182,3a,75y,147.82h,90t/data=!3m7!1e1!3m5!1sJPZRpC80HA_9PLecnYfSJQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DJPZRpC80HA_9PLecnYfSJQ%26yaw%3D147.82448!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank"
-                  >A. Magaldi 3140 → "portón rojo y reja negra (ambas casas)"</a
-                >
-              </td>
-              <td data-label="Manzana">B</td>
-              <td data-label="Comentarios">Hombre enojado</td>
-            </tr>
-          </tbody>
-        </table>
+          <label class="check-activas">
+            <input type="checkbox" id="soloActivas" checked />
+            Solo activas
+          </label>
+        </div>
       </div>
+
+      <div class="resumen" id="resumen"></div>
+      <div id="contenido"></div>
     </div>
+
+    <script>
+      // Cambiá esta URL por la de tu servicio en Render
+      const API_BASE_URL = "https://backend-territorios.onrender.com";
+
+      // Ajustá las zonas disponibles según tu base
+      const ZONAS_DISPONIBLES = [1, 2, 3];
+
+      let zonaActual = ZONAS_DISPONIBLES[0];
+
+      const zonasGrupoEl = document.getElementById("zonasGrupo");
+      const soloActivasEl = document.getElementById("soloActivas");
+      const resumenEl = document.getElementById("resumen");
+      const contenidoEl = document.getElementById("contenido");
+
+      function escapeHtml(valor) {
+        return String(valor ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      function formatearFecha(isoDate) {
+        if (!isoDate) return "-";
+        const partes = String(isoDate).slice(0, 10).split("-");
+        if (partes.length !== 3) return isoDate;
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
+      }
+
+      function resolverEnlace(casa) {
+        if (casa.enlace && casa.enlace.trim().startsWith("http")) {
+          return casa.enlace.trim();
+        }
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(casa.direccion || "")}`;
+      }
+
+      function renderBotonesZona() {
+        zonasGrupoEl.innerHTML = ZONAS_DISPONIBLES.map(
+          (z) => `
+            <button
+              type="button"
+              class="btn-zona ${z === zonaActual ? "activa" : ""}"
+              data-zona="${z}"
+            >
+              Zona ${z}
+            </button>
+          `
+        ).join("");
+      }
+
+      function renderResumen(data) {
+        resumenEl.innerHTML = `
+          <span class="pill">Zona ${escapeHtml(data.zona)}</span>
+          <span class="pill">Territorios: ${escapeHtml(data.total_territorios)}</span>
+          <span class="pill">Manzanas: ${escapeHtml(data.total_manzanas)}</span>
+          <span class="pill">Casas: ${escapeHtml(data.total_casas)}</span>
+        `;
+      }
+
+      function renderTerritorios(data) {
+        renderResumen(data);
+
+        if (!data.territorios || data.territorios.length === 0) {
+          contenidoEl.innerHTML = `
+            <div class="estado-msg">
+              No hay casas señaladas para la Zona ${escapeHtml(data.zona)} con el filtro actual.
+            </div>
+          `;
+          return;
+        }
+
+        const cardsHtml = data.territorios
+          .map((terr) => {
+            const manzanasHtml = (terr.manzanas || [])
+              .map((mz) => {
+                const casasHtml = (mz.casas || [])
+                  .map((casa) => {
+                    const href = escapeHtml(resolverEnlace(casa));
+                    const direccion = escapeHtml(casa.direccion);
+                    const fecha = escapeHtml(formatearFecha(casa.fecha));
+                    const comentario = casa.comentarios
+                      ? `<p class="casa-comentario">${escapeHtml(casa.comentarios)}</p>`
+                      : "";
+
+                    return `
+                      <div class="casa-item">
+                        <div class="casa-top">
+                          <a href="${href}" target="_blank" rel="noopener noreferrer">${direccion}</a>
+                          <span class="casa-fecha">${fecha}</span>
+                        </div>
+                        ${comentario}
+                      </div>
+                    `;
+                  })
+                  .join("");
+
+                return `
+                  <div class="manzana-bloque">
+                    <div class="manzana-titulo">Manzana ${escapeHtml(mz.letra)}</div>
+                    ${casasHtml}
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <article class="tarjeta-territorio">
+                <div class="tarjeta-header">
+                  <span>Territorio ${escapeHtml(terr.numero)}</span>
+                  <span class="badge-count">${escapeHtml(terr.total_casas)} casa(s)</span>
+                </div>
+                <div class="tarjeta-body">
+                  ${manzanasHtml}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        contenidoEl.innerHTML = `<section class="grid-territorios">${cardsHtml}</section>`;
+      }
+
+      async function cargarZona(zona) {
+        zonaActual = zona;
+        renderBotonesZona();
+
+        const soloActivas = soloActivasEl.checked;
+        contenidoEl.innerHTML = `<div class="estado-msg">Cargando Zona ${escapeHtml(zona)}...</div>`;
+
+        try {
+          const url = `${API_BASE_URL}/casas-senaladas/por-zona?zona=${encodeURIComponent(zona)}&solo_activas=${soloActivas}`;
+          const resp = await fetch(url);
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status}`);
+          }
+          const data = await resp.json();
+          renderTerritorios(data);
+        } catch (err) {
+          resumenEl.innerHTML = "";
+          contenidoEl.innerHTML = `
+            <div class="estado-msg error">
+              Error al cargar Zona ${escapeHtml(zona)}: ${escapeHtml(err.message)}
+            </div>
+          `;
+        }
+      }
+
+      zonasGrupoEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-zona");
+        if (!btn) return;
+        cargarZona(Number(btn.dataset.zona));
+      });
+
+      soloActivasEl.addEventListener("change", () => {
+        cargarZona(zonaActual);
+      });
+
+      // Carga inicial
+      cargarZona(zonaActual);
+    </script>
   </body>
 </html>
