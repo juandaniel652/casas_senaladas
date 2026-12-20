@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
-    <title>Casas Señaladas por Zona</title>
+    <title>Casas No Visitar por Zona</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -358,7 +358,7 @@
     </div>
 
     <div id="bloqueAcceso" style="display:none; max-width:420px; margin:2rem auto; padding:1.25rem; border:1px solid #d4d4d8; border-radius:10px; background:#fff;">
-      <h2 style="margin:0 0 0.5rem; font-size:1.1rem;">Acceso a Casas Señaladas</h2>
+      <h2 style="margin:0 0 0.5rem; font-size:1.1rem;">Acceso a Casas No Visitar</h2>
       <p style="margin:0 0 1rem; font-size:0.9rem; color:#52525b;">Ingresá la clave compartida para consultar o modificar esta sección.</p>
       <form id="formAcceso" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
         <input
@@ -506,7 +506,7 @@
         if (!data.territorios || data.territorios.length === 0) {
           contenidoEl.innerHTML = `
             <div class="estado-msg">
-              No hay casas señaladas para la Zona ${escapeHtml(data.zona)} con el filtro actual.
+              No hay casas No Visitar para la Zona ${escapeHtml(data.zona)} con el filtro actual.
             </div>
           `;
           return;
