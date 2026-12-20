@@ -355,17 +355,44 @@
       <div id="contenido"></div>
     </div>
 
+    </div>
+
+    <div id="bloqueAcceso" style="display:none; max-width:420px; margin:2rem auto; padding:1.25rem; border:1px solid #d4d4d8; border-radius:10px; background:#fff;">
+      <h2 style="margin:0 0 0.5rem; font-size:1.1rem;">Acceso a Casas Señaladas</h2>
+      <p style="margin:0 0 1rem; font-size:0.9rem; color:#52525b;">Ingresá la clave compartida para consultar o modificar esta sección.</p>
+      <form id="formAcceso" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <input
+          id="inputClaveCasas"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Clave de acceso"
+          required
+          style="flex:1; min-width:180px; padding:0.6rem 0.75rem; border:1px solid #a1a1aa; border-radius:6px;"
+        />
+        <button type="submit" style="padding:0.6rem 1rem; border:none; border-radius:6px; background:#18181b; color:#fff; cursor:pointer;">
+          Entrar
+        </button>
+      </form>
+      <div id="errorAcceso" style="margin-top:0.6rem; font-size:0.85rem; color:#b91c1c;"></div>
+    </div>
+
     <script>
       const API_BASE_URL = "https://backend-territorios.onrender.com/api/v1";
       const ZONAS_DISPONIBLES = [1, 2, 3];
-    
+      const TOKEN_KEY = "casas_senaladas_token";
+
       let zonaActual = ZONAS_DISPONIBLES[0];
-    
+      let tokenCasas = sessionStorage.getItem(TOKEN_KEY) || "";
+
       const zonasGrupoEl = document.getElementById("zonasGrupo");
       const soloActivasEl = document.getElementById("soloActivas");
       const resumenEl = document.getElementById("resumen");
       const contenidoEl = document.getElementById("contenido");
-    
+      const bloqueAccesoEl = document.getElementById("bloqueAcceso");
+      const formAccesoEl = document.getElementById("formAcceso");
+      const inputClaveEl = document.getElementById("inputClaveCasas");
+      const errorAccesoEl = document.getElementById("errorAcceso");
+
       function escapeHtml(valor) {
         return String(valor ?? "")
           .replaceAll("&", "&amp;")
@@ -374,14 +401,82 @@
           .replaceAll('"', "&quot;")
           .replaceAll("'", "&#39;");
       }
-    
+
       function formatearFecha(isoDate) {
         if (!isoDate) return "-";
         const partes = String(isoDate).slice(0, 10).split("-");
         if (partes.length !== 3) return isoDate;
         return `${partes[2]}/${partes[1]}/${partes[0]}`;
       }
-    
+
+      function mostrarBloqueAcceso(mensaje = "") {
+        bloqueAccesoEl.style.display = "block";
+        errorAccesoEl.textContent = mensaje;
+        resumenEl.innerHTML = "";
+        contenidoEl.innerHTML = "";
+      }
+
+      function ocultarBloqueAcceso() {
+        bloqueAccesoEl.style.display = "none";
+        errorAccesoEl.textContent = "";
+      }
+
+      function guardarToken(token) {
+        tokenCasas = token || "";
+        if (tokenCasas) {
+          sessionStorage.setItem(TOKEN_KEY, tokenCasas);
+        } else {
+          sessionStorage.removeItem(TOKEN_KEY);
+        }
+      }
+
+      async function fetchCasas(path, options = {}) {
+        const headers = {
+          ...(options.headers || {}),
+        };
+        if (tokenCasas) {
+          headers.Authorization = `Bearer ${tokenCasas}`;
+        }
+
+        const resp = await fetch(`${API_BASE_URL}${path}`, {
+          ...options,
+          headers,
+        });
+
+        if (resp.status === 401 || resp.status === 403) {
+          guardarToken("");
+          mostrarBloqueAcceso("Sesión vencida o clave inválida. Volvé a ingresarla.");
+          throw new Error(`HTTP ${resp.status}`);
+        }
+
+        return resp;
+      }
+
+      async function autenticarClave(clave) {
+        errorAccesoEl.textContent = "Validando...";
+        const resp = await fetch(`${API_BASE_URL}/casas-senaladas/acceso`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ clave }),
+        });
+
+        if (!resp.ok) {
+          mostrarBloqueAcceso("Clave incorrecta.");
+          return false;
+        }
+
+        const data = await resp.json();
+        if (!data.access_token) {
+          mostrarBloqueAcceso("No se recibió token de acceso.");
+          return false;
+        }
+
+        guardarToken(data.access_token);
+        ocultarBloqueAcceso();
+        inputClaveEl.value = "";
+        return true;
+      }
+
       function renderBotonesZona() {
         zonasGrupoEl.innerHTML = ZONAS_DISPONIBLES.map(
           (z) => `
@@ -395,7 +490,7 @@
           `
         ).join("");
       }
-    
+
       function renderResumen(data) {
         resumenEl.innerHTML = `
           <span class="pill"><span>Zona</span><span>${escapeHtml(data.zona)}</span></span>
@@ -404,10 +499,10 @@
           <span class="pill"><span>Casas</span><span>${escapeHtml(data.total_casas)}</span></span>
         `;
       }
-    
+
       function renderTerritorios(data) {
         renderResumen(data);
-      
+
         if (!data.territorios || data.territorios.length === 0) {
           contenidoEl.innerHTML = `
             <div class="estado-msg">
@@ -416,7 +511,7 @@
           `;
           return;
         }
-      
+
         const cardsHtml = data.territorios
           .map((terr) => {
             const manzanasHtml = (terr.manzanas || [])
@@ -425,7 +520,7 @@
                   .map((casa) => {
                     const direccion = escapeHtml(casa.direccion);
                     const fecha = escapeHtml(formatearFecha(casa.fecha));
-                  
+
                     return `
                       <div class="casa-item">
                         <div class="casa-top">
@@ -436,7 +531,7 @@
                     `;
                   })
                   .join("");
-                
+
                 return `
                   <div class="manzana-bloque">
                     <div class="manzana-titulo">Manzana ${escapeHtml(mz.letra)}</div>
@@ -445,7 +540,7 @@
                 `;
               })
               .join("");
-            
+
             return `
               <article class="tarjeta-territorio">
                 <div class="tarjeta-header">
@@ -459,26 +554,33 @@
             `;
           })
           .join("");
-        
+
         contenidoEl.innerHTML = `<section class="grid-territorios">${cardsHtml}</section>`;
       }
-    
+
       async function cargarZona(zona) {
         zonaActual = zona;
         renderBotonesZona();
-      
+
+        if (!tokenCasas) {
+          mostrarBloqueAcceso();
+          return;
+        }
+
+        ocultarBloqueAcceso();
         const soloActivas = soloActivasEl.checked;
         contenidoEl.innerHTML = `<div class="estado-msg">Cargando Zona ${escapeHtml(zona)}...</div>`;
-      
+
         try {
-          const url = `${API_BASE_URL}/casas-senaladas/por-zona?zona=${encodeURIComponent(zona)}&solo_activas=${soloActivas}`;
-          const resp = await fetch(url);
+          const path = `/casas-senaladas/por-zona?zona=${encodeURIComponent(zona)}&solo_activas=${soloActivas}`;
+          const resp = await fetchCasas(path);
           if (!resp.ok) {
             throw new Error(`HTTP ${resp.status}`);
           }
           const data = await resp.json();
           renderTerritorios(data);
         } catch (err) {
+          if (err.message === "HTTP 401" || err.message === "HTTP 403") return;
           resumenEl.innerHTML = "";
           contenidoEl.innerHTML = `
             <div class="estado-msg error">
@@ -487,19 +589,26 @@
           `;
         }
       }
-    
+
+      formAccesoEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const ok = await autenticarClave(inputClaveEl.value.trim());
+        if (ok) {
+          cargarZona(zonaActual);
+        }
+      });
+
       zonasGrupoEl.addEventListener("click", (e) => {
         const btn = e.target.closest(".btn-zona");
         if (!btn) return;
         cargarZona(Number(btn.dataset.zona));
       });
-    
+
       soloActivasEl.addEventListener("change", () => {
         cargarZona(zonaActual);
       });
-    
+
       cargarZona(zonaActual);
     </script>
-
   </body>
 </html>
